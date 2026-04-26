@@ -15,6 +15,8 @@ export interface Transaction {
   total_ingame: number | null;
   total_real: number | null;
   fifo_trail: FifoTrailEntry[];
+  source: "listing" | "order";
+  customer_id: string | null;
   sold_at: string;
 }
 

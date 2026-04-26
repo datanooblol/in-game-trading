@@ -26,6 +26,7 @@ interface ListingStore {
   deleteListing: (listing_id: string) => void;
   getListingDetail: (listing_id: string) => ListingDetail | null;
   getByToken: (token: string) => ListingDetail | null;
+  addTransaction: (tx: Transaction) => void;
 
   recordSale: (
     listing_id: string,
@@ -179,6 +180,10 @@ export const useListingStore = create<ListingStore>()(
         return buildDetail(listing, get().listingItems[listing.listing_id] ?? [], {});
       },
 
+      addTransaction: (tx) => {
+        set((s) => ({ transactions: [...s.transactions, tx] }));
+      },
+
       recordSale: (listing_id, lines, lotItems, lotLabels, deductFn) => {
         const listing = get().listings.find((l) => l.listing_id === listing_id);
         if (!listing) return [];
@@ -216,6 +221,8 @@ export const useListingStore = create<ListingStore>()(
             total_ingame: price_ingame != null ? price_ingame * line.units_sold : null,
             total_real: price_real != null ? price_real * line.units_sold : null,
             fifo_trail: trailByItem[line.item_id] ?? [],
+            source: "listing",
+            customer_id: null,
             sold_at: now,
           };
           txs.push(tx);
@@ -266,6 +273,8 @@ export const useListingStore = create<ListingStore>()(
             total_ingame: price_ingame != null ? price_ingame * units_sold : null,
             total_real: price_real != null ? price_real * units_sold : null,
             fifo_trail: trail,
+            source: "listing",
+            customer_id: null,
             sold_at: now,
           };
         });

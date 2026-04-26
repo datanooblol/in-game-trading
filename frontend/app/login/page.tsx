@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { useAuthStore } from "@/lib/store/auth.store";
 import { Input, Button } from "@/components/atoms";
 
@@ -69,6 +70,16 @@ export default function LoginPage() {
           <Button type="submit" loading={loading} className="w-full justify-center">
             Sign in
           </Button>
+
+          <div className="border-t border-slate-100 pt-4 text-center">
+            <p className="text-xs text-slate-400 mb-2">Not a merchant?</p>
+            <Link
+              href="/customer/login"
+              className="text-sm text-sky-600 hover:text-sky-700 font-medium transition-colors"
+            >
+              Browse as customer →
+            </Link>
+          </div>
         </form>
       </div>
     </div>
